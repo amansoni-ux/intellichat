@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IntelliChat AI</title>
+
+    <link rel="stylesheet" th:href="@{/chat.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <h2>IntelliChat</h2>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            + New Chat
+        </button>
+
+        <div class="sidebar-label">CHAT HISTORY</div>
+        <div id="chatHistory" class="chat-history"></div>
+
+        <div class="sidebar-label">YOUR ASSISTANT</div>
+
+        <div class="assistant-info">
+            <div class="avatar">AI</div>
+            <div>
+                <strong>Intelli AI</strong>
+                <small>Powered by Gemini</small>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            AI Assistant Online
+        </div>
+
+    </aside>
+
+    <!-- Main Chat -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>AI Assistant</h3>
+                <p>Ask anything. Learn anything.</p>
+            </div>
+
+            <div class="model-badge">
+                ✦ Gemini AI
+            </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>How can I help you today?</h1>
+
+                <p>
+                    I'm IntelliChat, your intelligent AI assistant.
+                    Ask me anything!
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="useSuggestion('Explain Java Spring Boot')">
+                        <span>☕</span>
+                        <strong>Learn Java</strong>
+                        <small>Explain Spring Boot</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Explain artificial intelligence in simple words')">
+                        <span>🤖</span>
+                        <strong>Explore AI</strong>
+                        <small>Learn artificial intelligence</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Give me some project ideas using Java')">
+                        <span>💡</span>
+                        <strong>Get Ideas</strong>
+                        <small>Discover new projects</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Write a Java program to reverse a string')">
+                        <span>💻</span>
+                        <strong>Write Code</strong>
+                        <small>Generate Java programs</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="messages" class="messages"></div>
+
+        </section>
+
+        <!-- Chat Input -->
+        <footer class="input-section">
+
+            <div class="input-box">
+
+                <!-- Hidden file input -->
+                <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
+                        multiple
+                        hidden
+                >
+
+                <!-- Attach button -->
+                <button
+                        type="button"
+                        id="attachButton"
+                        title="Attach files"
+                        onclick="document.getElementById('fileInput').click()">
+                    📎
+                </button>
+
+                <textarea
+                        id="userInput"
+                        placeholder="Message IntelliChat..."
+                        rows="1"
+                ></textarea>
+
+                <button id="sendButton" onclick="sendMessage()">
+                    ↑
+                </button>
+
+            </div>
+
+            <!-- Selected files will appear here -->
+            <div id="selectedFiles" class="selected-files"></div>
+
+            <p class="disclaimer">
+                IntelliChat AI can make mistakes. Verify important information.
+                <br>
+                Supported: PDF, DOCX, TXT, PNG, JPG and WEBP.
+                Maximum 5 files, 10 MB each.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Markdown parser -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- HTML sanitizer -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<!-- Code syntax highlighting -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+<!-- IntelliChat JavaScript -->
+<script th:src="@{/js/chat.js}"></script>
+
+</body>
+</html>
+    
